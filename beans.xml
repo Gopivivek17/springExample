@@ -1,0 +1,33 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<beans xmlns = "http://www.springframework.org/schema/beans"
+
+   xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
+
+   xsi:schemaLocation = "http://www.springframework.org/schema/beans
+http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+
+<bean id="studentBean" class="com.cts.springexample.model.Student">
+	
+	<property name="studentId" value="2507388"/>  <!-- property tag is used when we are doing setter injection-->
+	<property name="studentName" value="Gopivivek"/>
+	<property name="studentCourse" value="JFSD"/>
+	
+</bean>
+
+<bean id="devBean" class="com.cts.springexample.model.Developer" autowire="byType"> <!--this autowire tag here search for the bean with same type as computer--> 
+	
+	<!-- property tag is used when we are doing setter injection-->
+	<!-- <property name="computer" ref="laptopBean" /> -->
+	
+	<!-- constructor-arg tag is used when we are doing constructor injection-->
+	<!--<constructor-arg ref="desktopBean"/> -->
+</bean>
+
+<bean id="laptopBean" class="com.cts.springexample.model.Laptop" primary="true"> <!-- bean of computer type-->
+</bean>
+ 
+ <bean id="desktopBean" class="com.cts.springexample.model.Desktop"/> <!-- bean of computer type-->
+ 
+</beans>
+
+ 
